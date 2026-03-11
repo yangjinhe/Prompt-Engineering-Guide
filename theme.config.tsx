@@ -1,7 +1,9 @@
 import React from 'react'
 import { DocsThemeConfig } from 'nextra-theme-docs'
 import { useConfig } from 'nextra-theme-docs'
+import { useRouter } from 'next/router'
 import { Pre } from './components/pre'
+import CopyPageDropdown from './components/CopyPageDropdown'
 
 const config: DocsThemeConfig = {
   logo: (
@@ -11,7 +13,7 @@ const config: DocsThemeConfig = {
         <circle cx="40" cy="206" r="40" fill="currentColor"/>
         <circle cx="166" cy="120" r="40" fill="currentColor"/>
       </svg>
-      <span style={{ marginLeft: '.4em', fontWeight: 800 }}>
+      <span className="logo-text" style={{ marginLeft: '.4em', fontWeight: 800 }}>
         Prompt Engineering Guide
       </span>
     </>
@@ -58,12 +60,12 @@ const config: DocsThemeConfig = {
     link: 'https://github.com/dair-ai/Prompt-Engineering-Guide',
   },
   chat: {
-    link: 'https://discord.gg/FUyz9vPAwf',
+    link: 'https://discord.gg/YbMT8k6GfX',
   },
   docsRepositoryBase: 'https://github.com/dair-ai/Prompt-Engineering-Guide/tree/main/',
   footer: {
     text: (
-      <div>Copyright © 2024 DAIR.AI</div>
+      <div>Copyright © 2026 DAIR.AI</div>
     ),
   },
   search: {
@@ -86,6 +88,61 @@ const config: DocsThemeConfig = {
   ),
   components: {
     pre: Pre,
+  },
+  main: ({ children }: { children: React.ReactNode }) => {
+    const router = useRouter();
+    // Only show on English pages (not index page)
+    const isEnglishPage = router.locale === 'en' && router.pathname !== '/';
+
+    return (
+      <>
+        {isEnglishPage && (
+          <div style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            marginBottom: '16px',
+            position: 'relative',
+            zIndex: 10,
+            maxWidth: '100%'
+          }}>
+            <CopyPageDropdown />
+          </div>
+        )}
+        {children}
+      </>
+    ) as React.ReactElement;
+  },
+  navbar: {
+    extraContent: (
+      <a
+        href="/services"
+        style={{
+          padding: '6px 16px',
+          backgroundColor: '#8b5cf6',
+          color: 'white',
+          borderRadius: '6px',
+          fontWeight: 600,
+          textDecoration: 'none',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '4px',
+          transition: 'all 0.2s ease',
+          border: 'none',
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+        }}
+        onMouseOver={(e) => {
+          e.currentTarget.style.backgroundColor = '#7c3aed'
+          e.currentTarget.style.transform = 'scale(1.05)'
+        }}
+        onMouseOut={(e) => {
+          e.currentTarget.style.backgroundColor = '#8b5cf6'
+          e.currentTarget.style.transform = 'scale(1)'
+        }}
+      >
+        ✨ Services
+      </a>
+    )
   },
 }
 

@@ -1,31 +1,66 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 const AnnouncementBar: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    // Watch for Nextra's mobile menu state by observing body classes
+    const observer = new MutationObserver(() => {
+      // Nextra adds nx-overflow-hidden class to body when menu is open
+      const hasOverflowHidden = document.body.classList.contains('nx-overflow-hidden');
+      setIsMenuOpen(hasOverflowHidden);
+    });
+
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
+      className="announcement-bar"
       style={{
         width: '100%',
-        backgroundColor: '#f5f5f5', // Light red background
-        color: 'black', // Darker red text
+        backgroundColor: '#8b5cf6',
+        color: 'white',
         padding: '10px 20px',
         textAlign: 'center',
-        fontSize: '0.9rem',
-        borderBottom: '1px solid #fcc',
+        fontSize: '1rem',
+        fontWeight: 500,
+        borderBottom: '1px solid #7c3aed',
+        display: isMenuOpen ? 'none' : 'block',
       }}
     >
-      🚀 Master Prompt Engineering and building AI Agents in our NEW courses! Use <strong style={{ fontWeight: 'bold' }}>PROMPTING20</strong> for 20% off ➜{' '}
+      🚀 Learn to build apps with Claude Code! Use <strong style={{ fontWeight: 800, backgroundColor: 'rgba(255,255,255,0.2)', padding: '2px 8px', borderRadius: '4px', letterSpacing: '0.5px' }}>PROMPTING</strong> for 20% off{' '}
       <Link
-        href="https://dair-ai.thinkific.com/"
+        href="https://academy.dair.ai/courses/build-apps-with-claude-code"
         target="_blank"
         rel="noopener noreferrer"
         style={{
-          color: 'black',
+          display: 'inline-block',
+          marginLeft: '8px',
+          padding: '6px 16px',
+          backgroundColor: 'white',
+          color: '#8b5cf6',
           fontWeight: 'bold',
-          textDecoration: 'underline',
+          textDecoration: 'none',
+          borderRadius: '20px',
+          transition: 'all 0.2s ease',
+        }}
+        onMouseOver={(e) => {
+          e.currentTarget.style.backgroundColor = '#f3f4f6';
+          e.currentTarget.style.transform = 'scale(1.05)';
+        }}
+        onMouseOut={(e) => {
+          e.currentTarget.style.backgroundColor = 'white';
+          e.currentTarget.style.transform = 'scale(1)';
         }}
       >
-        Enroll now
+        Enroll now →
       </Link>
     </div>
   );

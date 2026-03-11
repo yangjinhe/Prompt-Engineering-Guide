@@ -16,8 +16,15 @@ pages/research/local_research/
 .vscode
 agent.toml
 content_suggestions/
+.claude/
+.qodo/
+Prompt-Engineering-Guide-notes/
 
 # app
 .next
 node_modules
 prompts
+
+#mcp
+.mcp.json
+.env.local
